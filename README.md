@@ -16,6 +16,12 @@
 
 [![小红飞机飞过线条画风格的沙漠](preview/dune-glider.webp)](dune-glider)
 
+### [课间十分钟](recess-kick) · recess-kick
+
+三班对五班，书包当球门，踢到上课铃响，教导主任来把球收走。
+
+[![进球的孩子张开手朝镜头跑来，身后砸出进球啦三个大字](preview/recess-kick.webp)](recess-kick)
+
 ### [圣诞树上住着人](christmas-tree) · christmas-tree
 
 一棵住着人的巨大圣诞树，小火车绕着它一直跑，地底下还藏着几个房间。

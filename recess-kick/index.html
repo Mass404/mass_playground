@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Kids play football on a Chinese schoolyard during the ten-minute break, until the bell rings and the dean takes the ball. Everything is code, no asset files. WebGL.">
+<title>课间十分钟</title>
+<style>
+@font-face{font-family:RK;src:url(./vendor/rk.woff) format("woff");font-weight:900}
+:root{--u:1px;--ink:#1d2340;--a:#2f6fd6;--b:#e0483a;--f:RK,"PingFang SC","Microsoft YaHei",sans-serif}
+html,body{margin:0;height:100%;background:#8cc9ee;overflow:hidden;-webkit-user-select:none;user-select:none;font-family:var(--f);font-weight:900;color:#fff}
+canvas{position:fixed;left:0;top:0;display:block;width:100vw;height:100vh;touch-action:none}
+.o{paint-order:stroke fill;-webkit-text-stroke:calc(7*var(--u)) var(--ink);stroke-linejoin:round}
+#load{position:fixed;left:50%;top:50%;width:180px;height:6px;margin:-3px 0 0 -90px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden;transition:opacity .4s}
+#bar{height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .2s}.ready #load{opacity:0}
+#c{opacity:0;transition:opacity .7s}.ready #c{opacity:1}
+#title,#over{position:fixed;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;pointer-events:none}
+.ready #title.on,#over.on{opacity:1;visibility:visible;pointer-events:auto}
+#title{left:calc(56*var(--u));bottom:calc(44*var(--u))}
+#title h1{margin:0;font-size:calc(104*var(--u));line-height:1.02;letter-spacing:.01em;-webkit-text-stroke-width:calc(14*var(--u))}
+#title h1 i{font-style:normal;color:#ffd23e}
+button.go{font:900 calc(27*var(--u))/1 var(--f);color:var(--ink);background:#ffd23e;border:0;border-radius:calc(12*var(--u));padding:calc(15*var(--u)) calc(38*var(--u));box-shadow:0 calc(5*var(--u)) 0 var(--ink);cursor:pointer;margin-top:calc(20*var(--u));transition:transform .08s,box-shadow .08s}
+button.go:hover{background:#ffe06e}button.go:active{transform:translateY(calc(4*var(--u)));box-shadow:0 1px 0 var(--ink)}button.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.keys{display:flex;flex-wrap:wrap;font-size:calc(17*var(--u));margin-top:calc(22*var(--u));-webkit-text-stroke-width:calc(4.500*var(--u))}.keys span{margin-right:calc(24*var(--u));white-space:nowrap}.keys b{color:#ffd23e;margin-right:calc(7*var(--u))}
+.touch .keys{display:none}
+#keys{position:fixed;left:0;right:0;bottom:calc(20*var(--u));justify-content:center;opacity:0;transition:opacity .8s;pointer-events:none;margin:0}#keys.on{opacity:1}
+#hud{position:fixed;left:0;right:0;top:calc(12*var(--u) + env(safe-area-inset-top,0px));text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}#hud.on{opacity:1}#hud.dim{opacity:0}
+#sc{display:flex;justify-content:center;align-items:center;font-size:calc(40*var(--u));line-height:1.1}#sc .n{font-size:calc(25*var(--u));width:calc(92*var(--u))}#sc .n.a{color:#8fc0ff;text-align:right}#sc .n.b{color:#ff9d8f;text-align:left}
+#sc em{font-style:normal;min-width:calc(46*var(--u));display:inline-block}#sc s{text-decoration:none;font-size:calc(28*var(--u))}
+#clk{font-size:calc(20*var(--u));-webkit-text-stroke-width:calc(5*var(--u));margin-top:calc(1*var(--u))}#time{display:inline-block;min-width:calc(46*var(--u));margin-left:.35em}#clk.hot{color:#ffd23e}#clk.hot #time{animation:beat 1s infinite}
+@keyframes beat{0%{transform:scale(1.22)}40%{transform:scale(1)}}@keyframes pop{0%{transform:scale(2.300)}60%{transform:scale(.92)}100%{transform:scale(1)}}.pop{animation:pop .5s;color:#ffd23e}
+#over{right:calc(84*var(--u));top:50%;transform:translateY(-50%);text-align:center}#res{font-size:calc(104*var(--u));line-height:1;-webkit-text-stroke-width:calc(13*var(--u))}#who{font-size:calc(38*var(--u));margin-bottom:calc(6*var(--u))}
+#say{position:fixed;transform:translate(-50%,-100%) scale(.6);transform-origin:50% 100%;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);background:#fff;color:var(--ink);font-size:calc(25*var(--u));padding:calc(10*var(--u)) calc(18*var(--u));border-radius:calc(16*var(--u));pointer-events:none;white-space:nowrap;margin-top:calc(-14*var(--u))}#say.on{opacity:1;transform:translate(-50%,-100%)}#say:after{content:"";position:absolute;left:50%;bottom:calc(-11*var(--u));margin-left:calc(-9*var(--u));border:calc(9*var(--u)) solid transparent;border-top-color:#fff;border-bottom:0;border-top-width:calc(12*var(--u))}
+#mute{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));width:34px;height:34px;padding:4px;background:none;border:0;cursor:pointer;opacity:.95;z-index:5;filter:drop-shadow(0 0 2px var(--ink)) drop-shadow(0 0 1px var(--ink))}#mute path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#mute .x{display:none}#mute.off .x{display:block}#mute.off .w{display:none}
+.tc{display:none}.touch .tc{display:block}
+#left{position:fixed;left:0;top:18%;bottom:0;width:52%;touch-action:none}#title.on~#left,#title.on~.tb,#over.on~#left,#over.on~.tb{display:none}
+#stick{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.65);box-sizing:border-box;opacity:0;transition:opacity .15s;pointer-events:none}#stick.on{opacity:1}#nub{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.85)}
+.tb{position:fixed;width:74px;height:74px;border-radius:50%;background:rgba(29,35,64,.42);border:2.500px solid rgba(255,255,255,.85);color:#fff;font:900 27px/70px var(--f);text-align:center;touch-action:none;box-sizing:border-box}.tb.on{background:rgba(255,210,62,.9);color:var(--ink)}
+#bs{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:88px;height:88px;line-height:84px;font-size:32px}#bp{right:calc(118px + env(safe-area-inset-right,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px))}#ba{right:calc(128px + env(safe-area-inset-right,0px));bottom:calc(136px + env(safe-area-inset-bottom,0px));width:64px;height:64px;line-height:60px;font-size:23px}
+.tall #title{left:0;right:0;text-align:center;bottom:9vh}.tall #title h1{font-size:19vw;-webkit-text-stroke-width:2.600vw}.tall button.go{font-size:23px;padding:15px 44px;margin-top:22px}
+.tall #over{left:0;right:0;top:auto;bottom:9vh;transform:none}.tall #res{font-size:25vw;-webkit-text-stroke-width:3vw}.tall #who{font-size:9vw}.tall #hud{top:calc(16px + env(safe-area-inset-top,0px))}.tall #sc{font-size:38px}.tall #sc .n{font-size:23px;width:84px}.tall #clk{font-size:18px}.tall .o{-webkit-text-stroke-width:6px}.tall #title h1.o{-webkit-text-stroke-width:2.600vw}.tall #res.o{-webkit-text-stroke-width:3vw}
+#fps{position:fixed;left:12px;top:12px;font:600 13px/1 ui-monospace,Consolas,monospace;color:#fff;pointer-events:none;text-shadow:0 0 3px #000}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><div id="bar"></div></div>
+<div id="hud"><div id="sc" class="o"><span class="n a">三班</span><em id="sa">0</em><s>:</s><em id="sb">0</em><span class="n b">五班</span></div><div id="clk" class="o">离上课<span id="time">3:00</span></div></div>
+<div id="title"><h1 class="o">课间<br><i>十分钟</i></h1><button class="go" id="go">开踢</button><div class="keys o"><span><b>WASD</b>跑</span><span><b>Shift</b>冲刺</span><span><b>J</b>传球</span><span><b>K</b>射门</span><span><b>L</b>过人 抢球</span></div></div>
+<div id="over"><div id="who" class="o"></div><div id="res" class="o"></div><button class="go" id="again">再来一局</button></div>
+<div id="left" class="tc"></div><div id="stick" class="tc"><div id="nub"></div></div>
+<div id="bp" class="tb tc">传</div><div id="bs" class="tb tc">射</div><div id="ba" class="tb tc">过</div>
+<div id="say">球，我先替你们保管</div>
+<div id="keys" class="keys o"><span><b>WASD</b>跑</span><span><b>Shift</b>冲刺</span><span><b>J</b>传球 换人</span><span><b>K</b>按住蓄力射门</span><span><b>L</b>过人 抢球 铲球</span></div>
+<button id="mute" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<div id="fps"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
