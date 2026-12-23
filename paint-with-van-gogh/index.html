@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Sit beside Van Gogh in his studio in Arles. He paints his sunflowers, you paint yours; call him and he comes over to add a few strokes. WebGL."><title>和梵高画画</title>
+<link rel="icon" href="./assets/chair.jpg">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<style>@font-face{font-family:WK;src:url(./assets/kai.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:#2b3a4c;font-family:WK,"KaiTi",serif;color:#f4ead0;touch-action:none}
+canvas{display:block;position:fixed;inset:0;cursor:none}
+.say{position:fixed;left:4.5vw;top:8vh;max-width:min(25em,36vw);font-size:clamp(18px,1.75vw,30px);line-height:1.6;color:#fbf3dc;text-shadow:0 0 14px #14202fee,0 0 5px #14202f,0 1px 2px #14202f;opacity:0;transition:opacity .7s;pointer-events:none}
+.say.on{opacity:1}
+.say small{display:block;margin-top:.35em;font-size:.62em;color:#e6dcc0;opacity:.8}
+#tip{position:fixed;left:3vw;bottom:calc(8vh + 27vw*.62);font-size:18px;background:#1d2c40b8;padding:7px 13px;border-radius:3px;transition:opacity .5s;pointer-events:none}
+#bar{position:fixed;right:22px;bottom:18px;display:flex;gap:4px;align-items:center;transition:opacity .5s}
+button{font:inherit;font-size:19px;color:#f7edd2;background:#1d2c40b8;border:0;padding:9px 15px;cursor:pointer;border-radius:3px;text-align:left;transition:background .2s}
+button:hover,button:focus-visible{background:#c98a16;color:#1b2432;outline:none}
+button[disabled]{opacity:.45;pointer-events:none}
+#size{display:flex;align-items:center;gap:9px;background:#1d2c40b8;padding:0 14px;height:43px;border-radius:3px;font-size:19px}
+#size input{width:104px;accent-color:#e0a526;cursor:pointer}
+#open{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9vh;transition:opacity 1s}
+#open button{font-size:26px;padding:13px 34px;background:#1d2c40d8}
+#open button:hover{background:#c98a16}
+#two{position:fixed;inset:0;background:#24344a;display:none;align-items:center;justify-content:center;gap:5vw}
+#two figure{text-align:center;font-size:20px}#two img{display:block;height:68vh;border:14px solid #b9851d;outline:3px solid #22324a;margin-bottom:16px;background:#cbb}
+#two .b{position:fixed;right:22px;bottom:18px;display:flex;gap:4px}
+#err{position:fixed;inset:auto 0 45% 0;text-align:center;font-size:20px;display:none}
+.off{opacity:0!important;pointer-events:none}
+</style></head><body>
+<div class="say" id="say"></div><div id="tip" class="off">先在调色板上蘸颜料</div>
+<div id="bar" class="off"><div id="size"><label for="sz">笔</label><input id="sz" type="range" min="6" max="60" value="24"></div><button id="wash">洗笔</button><button id="come">请他添几笔</button><button id="view">看他画</button><button id="room">看画室</button><button id="done">两幅放一起</button><button id="mus">关掉音乐</button></div>
+<div id="open"><button id="sit">坐下来画</button></div>
+<div id="two"><figure><img id="i1" alt="你的画"><button id="s1">存下你的画</button></figure><figure><img id="i2" alt="他的画"><button id="s2">存下他的画</button></figure><div class="b"><button id="fresh">换一张新画布</button><button id="back">接着画</button></div></div>
+<div id="err"></div>
+<script type="module" src="./src/app.js"></script></body></html>

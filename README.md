@@ -40,6 +40,12 @@
 
 [![一只手在摸趴着的柴犬](preview/dog-pet.webp)](dog-pet)
 
+### [和梵高画画](paint-with-van-gogh) · paint-with-van-gogh
+
+坐进阿尔勒的画室，梵高在旁边画向日葵，你画你的。喊他一声，他会过来添几笔。
+
+[![油画笔触的画室里，梵高侧过身来在你的画布上添了一笔](preview/paint-with-van-gogh.webp)](paint-with-van-gogh)
+
 ## 怎么跑
 
 需要支持 WebGL2 的浏览器。在仓库根目录起一个本地服务器：

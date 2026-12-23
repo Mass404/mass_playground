@@ -3,6 +3,11 @@ Noto Serif SC: © 2017-2023 Adobe (http://www.adobe.com/).
 
 The .woff files in poop-world/assets/font are subsets of these fonts and stay under the license below.
 
+LXGW WenKai: Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'.
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee).
+
+paint-with-van-gogh/assets/kai.woff2 is a subset of LXGW WenKai, renamed Studio Kai, and stays under the license below.
+
 SIL Open Font License 1.1
 =========================
 
