@@ -1,0 +1,123 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #efe6d8;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 84px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  background: #d9c3a5 center / cover no-repeat;
+  overflow: hidden;
+  touch-action: none;
+}
+#stage canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+#loading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45%;
+  text-align: center;
+  color: #6b5a47;
+  font-size: 15px;
+}
+#bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 84px;
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  background: #f7f1e8;
+  box-shadow: 0 -1px 0 rgba(80, 60, 40, 0.08);
+}
+#dogs {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  padding: 0 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.dog-btn {
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background-color: #ddd;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 2px #f7f1e8, 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+.dog-btn.on {
+  box-shadow: 0 0 0 2px #f7f1e8, 0 0 0 4px #8a6a48;
+}
+.icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent center / 24px no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b5a47' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'/%3E%3C/svg%3E");
+}
+.icon.off {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b5a47' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M17 9l5 6M22 9l-5 6'/%3E%3C/svg%3E");
+}
+.hidden {
+  display: none !important;
+}
+.follow-tip {
+  position: absolute;
+  right: 12px;
+  top: 92px;
+  max-width: 320px;
+  white-space: nowrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(40, 30, 20, 0.86);
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+}
+.follow-arrow {
+  position: absolute;
+  right: 30px;
+  top: -7px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid rgba(40, 30, 20, 0.86);
+}
+.follow-ok {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 14px;
+  padding: 5px 10px;
+  background: #f2d6a6;
+  color: #3a2a18;
+  font-size: 13px;
+}

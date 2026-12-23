@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>全世界都大便了</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="news"><b>快讯</b><span id="newsText"></span></div>
+  <button id="soundBtn" type="button" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 9c2 2 2 4 0 6"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  <div id="ui">
+    <div class="open">
+      <div class="post">
+        <div class="who">世界管理员 · 发公告</div>
+        <div class="field">全世界<br>都大<i id="slot"></i>了</div>
+        <div class="cands" id="cands">
+          <button type="button">变</button><button type="button">便</button><button type="button">遍</button><button type="button">辨</button><button type="button">辩</button>
+        </div>
+        <button id="send" class="btn" type="button" disabled>发布</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+</div>
+<script defer src="./js/content.js"></script>
+<script defer src="./js/pics.js"></script>
+<script defer src="./js/art.js"></script>
+<script defer src="./js/things.js"></script>
+<script defer src="./js/sound.js"></script>
+<script defer src="./js/poster.js"></script>
+<script defer src="./js/game.js"></script>
+</body>
+</html>

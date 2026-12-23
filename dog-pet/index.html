@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>撸狗</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="under"></canvas>
+    <canvas id="gl"></canvas>
+    <canvas id="over"></canvas>
+    <div id="loading">加载中…</div>
+  </div>
+  <nav id="bar">
+    <div id="dogs"></div>
+    <button id="btn-sound" class="icon" type="button" aria-label="声音"></button>
+  </nav>
+  <div id="follow-tip" class="follow-tip hidden">
+    <div class="follow-arrow"></div>
+    <span>喜欢就点右上角 ··· 关注作者</span>
+    <button id="follow-ok" class="follow-ok" type="button">知道了</button>
+  </div>
+  <script src="./game/platform.js"></script>
+  <script src="./game/assets.js"></script>
+  <script src="./game/fur.js"></script>
+  <script src="./game/sound.js"></script>
+  <script src="./game/main.js"></script>
+</body>
+</html>

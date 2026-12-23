@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圣诞树上住着人</title>
+<meta name="description" content="A giant Christmas tree somebody lives in, on a small floating block of snow, with a train that never stops running round it. Pixel art in WebGL.">
+<style>
+/* Layout: the picture fills the screen; nothing else is on it. */
+:root { --night: #060a1c; color-scheme: dark; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--night); overflow: hidden; }
+canvas { position: fixed; left: 0; top: 0; display: block; image-rendering: pixelated; touch-action: none; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; }
+canvas:active { cursor: grabbing; }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" role="img" aria-label="雪夜里一棵住着人的巨大圣诞树，小火车绕着它跑。拖动可以转，点一下点亮整棵树。"></canvas>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

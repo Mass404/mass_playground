@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打完一起看夕阳</title>
+<meta name="description" content="A giant hero fights a sea monster over a small floating city, then the two of them share an ice pop and watch the sunset. A 66 second pixel-art story in WebGL.">
+<style>
+/* Layout: the picture fills the screen. In the corner a small speaker, gone while the sound is on and nobody moves. */
+:root { --dusk: #1c1230; color-scheme: dark; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--dusk); overflow: hidden; }
+canvas { position: fixed; left: 0; top: 0; display: block; image-rendering: pixelated; touch-action: none; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; }
+canvas:active { cursor: grabbing; }
+button { position: fixed; right: 12px; bottom: 12px; width: 48px; height: 48px; padding: 10px; border: 0; background: none; color: #ffe6c4; cursor: pointer; opacity: 0; transition: opacity .5s; -webkit-tap-highlight-color: transparent; }
+button[aria-pressed=false], button.near, button:hover, button:focus-visible { opacity: .8; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+button svg { display: block; width: 28px; height: 28px; shape-rendering: crispEdges; fill: currentColor; filter: drop-shadow(0 2px 0 #1c1230aa); }
+button[aria-pressed=true] .off, button[aria-pressed=false] .on { display: none; }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" role="img" aria-label="黄昏里一座漂浮的小城，巨大的英雄和海里来的怪兽打了一架，然后坐在世界边缘分一根冰棍看夕阳，城市在身后自己拼回去。第一次点一下有声音，之后拖动可以转，点一下时间停住。"></canvas>
+<button id="sound" type="button" aria-label="声音" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 5h2v4H1zM3 4h1v6H3zM4 3h1v8H4zM5 2h1v10H5z"/><path class="on" d="M8 5h1v4H8zM10 3h1v1h-1zM11 4h1v6h-1zM10 10h1v1h-1z"/><path class="off" d="M8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM11 8h1v1h-1zM11 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1H9zM8 8h1v1H8z"/></svg></button>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
