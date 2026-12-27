@@ -4,6 +4,18 @@
 
 *All my small web pieces in one place. Each folder stands alone. No build step.*
 
+### [深夜收费站](night-toll) · night-toll
+
+一个人守高速收费站的夜班，雾里不断有东西走过来。守到天亮，日历撕掉一页。
+
+[![雾夜的收费站，僵尸从车灯里走过来，手里的枪开火](preview/night-toll.webp)](night-toll)
+
+### [吞吞史莱姆](slime) · slime
+
+从一滴水吃起，吃掉屋子、街区、地球、宇宙，一直吃到没有东西可吃。
+
+[![透明的绿色史莱姆越吃越大，从地板一路吃到星空](preview/slime.webp)](slime)
+
 ### [打完一起看夕阳](kaiju-sunset) · kaiju-sunset
 
 巨大英雄和海怪打了一架，然后坐下来分一根冰棍，城市在身后自己拼回去。
@@ -59,3 +71,5 @@ python -m http.server 8000
 ## 许可证
 
 我写的代码和内容用 [MIT](LICENSE)。用到的别人的东西各有各的许可，列在 [THIRD_PARTY.md](THIRD_PARTY.md)。
+
+`night-toll/opening` 和 `slime/opening` 里的小狗开场是我的作者标志，不在 MIT 授权内，保留所有权利。

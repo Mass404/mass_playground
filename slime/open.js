@@ -1,0 +1,19 @@
+// 作者开场：小狗那段放完（点一下或按个键就跳过），画面缩成一张纸被史莱姆一口吞下，标题才出来。游戏在它底下加载，没好就停在最后一帧等
+const $ = (id) => document.getElementById(id), body = document.body, sheet = $('sheet'), draw = $('draw'), img = draw.querySelector('img'), Q = new URLSearchParams(location.search), LEN = 5600, KEY = 'slime-op';
+const SM = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, mix = (a, b, k) => a + (b - a) * k, BOX = { h: [.215, .265, .955, .86], v: [.01, .385, .955, .67] }; // 小狗和名字在画面里的位置，缩成纸时裁到这儿
+let t0 = 0, skip = false, app = null, t = 0, last = 0, hit = false; const off = () => { delete body.dataset.op; body.classList.remove('gulp'); sheet.remove(); draw.remove(); };
+// 史莱姆在屏幕上的位置和半径
+const spot = () => { const c = app.cam(), { sim, st } = app, d = sim.c.map((v, i) => v - c.pos[i]), dot = (a) => a[0] * d[0] + a[1] * d[1] + a[2] * d[2], k = innerHeight / 2 / (dot(c.Z) * st.fov); return [innerWidth / 2 + dot(c.X) * k, innerHeight / 2 - dot(c.Y) * k, k]; };
+// t 是从开始缩算起的秒数；录像也按这个一帧帧摆
+const show = (t) => { const W = innerWidth, H = innerHeight, tall = H >= W, b = BOX[tall ? 'v' : 'h'], ih = W * (tall ? 16 / 9 : 9 / 16), y0 = (H - ih) / 2, x1 = W * b[0], x2 = W * b[2], y1 = y0 + ih * b[1], y2 = y0 + ih * b[3], cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, [px, py, r] = spot(), a = SM(t / .6), f = SM((t - .4) / .6) ** 1.4, d = Math.max(0, t - 1);
+  const s = Math.exp(mix(Math.log(mix(1, .84, a)), Math.log(r * 1.3 / (x2 - x1)), f)) * (1 - .3 * SM(d / 1.2)), x = mix(0, px - cx, f), y = mix(0, py - cy, f) - Math.sin(Math.PI * f) * H * .07, round = mix(0, mix(14, (y2 - y1) * .3, f), a);
+  for (const e of [sheet, draw]) { e.style.transformOrigin = `${cx}px ${cy}px`; e.style.transform = `translate(${x}px,${y}px) perspective(900px) rotateX(${38 * Math.sin(Math.PI * Math.min(1, f * 1.1))}deg) rotate(${-9 * f - 8 * SM(d / 1.2)}deg) scale(${s})`; e.style.clipPath = `inset(${y1 * a}px ${(W - x2) * a}px ${(H - y2) * a}px ${x1 * a}px round ${round}px)`; }
+  sheet.style.opacity = 1 - SM((t - .86) / .22); draw.style.opacity = .9 + .1 * (1 - f) - .9 * SM((d - .25) / .9); body.classList.add('gulp');
+  if (t > .92 && !hit) { hit = true; app.gulp(); } if (t > 1.25) delete body.dataset.op; if (t > 2.3) { off(); return true; } return false; };
+const tick = (now) => { last = now; if (!app && (skip || t0 && now - t0 > LEN)) body.classList.add('slow'); if (body.classList.contains('bad')) return off(); if (app && app.st.hold >= 12 && (skip || t0 && now - t0 > LEN)) { body.classList.remove('slow'); app.st.hold = 0; t = 1e-4; requestAnimationFrame(run); return; } requestAnimationFrame(tick); }, run = (now) => { t += Math.min(.1, (now - last) / 1000); last = now; if (!show(t)) requestAnimationFrame(run); };
+const on = body.dataset.op !== undefined && Q.get('op') !== '0' && (!Q.has('cap') || Q.has('op')) && (() => { try { const v = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); return !v; } catch { return true; } })();
+if (!on) off(); else { const go = () => { t0 ||= performance.now(); }; if (img.complete && img.naturalWidth) go(); else { img.addEventListener('load', go); img.addEventListener('error', () => { skip = true; go(); }); }
+  const stop = (e) => { if (body.dataset.op === undefined) return; if (e.type === 'keydown' && (e.ctrlKey || e.metaKey || e.altKey || e.key?.startsWith('F'))) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.type !== 'click') skip = true; }; for (const k of ['pointerdown', 'keydown', 'click']) addEventListener(k, stop, true); if (!Q.has('cap')) requestAnimationFrame(tick); }
+window.OPEN = { on, show, /// 游戏好了：先画几帧热身就停住，等开场放完
+  ready(a) { app = a; if (on && !Q.has('cap')) a.st.hold = 1; }, /// 显卡丢了要刷新，那次不再放
+  mute() { try { sessionStorage.setItem(KEY, '1'); } catch {} }, get t() { return t; }, get skip() { return skip; } };
