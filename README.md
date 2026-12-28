@@ -4,6 +4,12 @@
 
 *All my small web pieces in one place. Each folder stands alone. No build step.*
 
+### [史莱姆养殖](slime-farm) · slime-farm
+
+吃什么，长成什么。喂三口，长成四十种史莱姆里的一种，收满一架子。
+
+[![透明的小史莱姆吃下三样东西，长成一只带着金箔的夜空，跳上架子](preview/slime-farm.webp)](slime-farm)
+
 ### [深夜收费站](night-toll) · night-toll
 
 一个人守高速收费站的夜班，雾里不断有东西走过来。守到天亮，日历撕掉一页。
@@ -72,4 +78,4 @@ python -m http.server 8000
 
 我写的代码和内容用 [MIT](LICENSE)。用到的别人的东西各有各的许可，列在 [THIRD_PARTY.md](THIRD_PARTY.md)。
 
-`night-toll/opening` 和 `slime/opening` 里的小狗开场是我的作者标志，不在 MIT 授权内，保留所有权利。
+`night-toll/opening`、`slime/opening` 和 `slime-farm/opening` 里的小狗开场（`slime-farm/play.html` 里也带着一份）是我的作者标志，不在 MIT 授权内，保留所有权利。

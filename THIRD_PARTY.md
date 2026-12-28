@@ -1,6 +1,6 @@
 # Third-party
 
-What is not ours, and its own terms. Everything else is under [MIT](LICENSE), except the opening animation in `night-toll/opening` and `slime/opening`: that is the author's mark, all rights reserved, not under MIT.
+What is not ours, and its own terms. Everything else is under [MIT](LICENSE), except the opening animation in `night-toll/opening`, `slime/opening` and `slime-farm/opening` (a copy is also embedded in `slime-farm/play.html`): that is the author's mark, all rights reserved, not under MIT.
 
 | What | Where | Author | License |
 |---|---|---|---|
@@ -12,7 +12,7 @@ What is not ours, and its own terms. Everything else is under [MIT](LICENSE), ex
 | [The 100STYLE Dataset](https://zenodo.org/records/8127870) (seven walks, cut, retargeted and changed) | the way the zombies walk, in `night-toll/data/` | Ian Mason | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [MakeHuman community assets](https://static.makehumancommunity.org/assets/assetpacks.html) (bodies, skin, hair, clothes; reshaped, repainted, dirtied) | the zombies and the two hands in `night-toll/data/` | MakeHuman community | CC0 |
 | [Poly Haven](https://polyhaven.com) models and textures (road, metal, barriers, car, service pistol, booth furniture) | baked into the pictures in `night-toll/data/` | Poly Haven artists | CC0 |
-| [Hash without Sine](https://www.shadertoy.com/view/4djSRW) | the small hash functions in the shaders of `kaiju-sunset`, `christmas-tree`, `dune-glider`, `recess-kick`, `slime` | © 2014 David Hoskins | MIT |
+| [Hash without Sine](https://www.shadertoy.com/view/4djSRW) | the small hash functions in the shaders of `kaiju-sunset`, `christmas-tree`, `dune-glider`, `recess-kick`, `slime`, `slime-farm` | © 2014 David Hoskins | MIT |
 
 - The look of `kaiju-sunset` and `christmas-tree` (small canvas, pixel-snapped foliage, inked edges, light shafts, dither) was learned from [aimrdy/pixel-worlds](https://github.com/aimrdy/pixel-worlds) (MIT). The code was written from scratch.
 - The pictures in `poop-world` and `dog-pet` were made with AI image generators, then cut out and edited.
