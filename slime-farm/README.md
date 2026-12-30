@@ -18,4 +18,4 @@
 - [`src/dress.js`](src/dress.js) 每一种的长相；[`src/sound.js`](src/sound.js) 声音
 - 改完源码跑 `node build.mjs`，重新打出 `play.html`
 
-[`opening/`](opening) 里的小狗开场不在 MIT 授权内，`play.html` 里也带着它，拿去改请先换掉。
+[`opening/`](opening) 里的小狗开场不在非商业授权内，`play.html` 里也带着它，拿去改请先换掉。

@@ -1,6 +1,6 @@
 # Third-party
 
-What is not ours, and its own terms. Everything else is under [MIT](LICENSE), except the opening animation in `night-toll/opening`, `slime/opening` and `slime-farm/opening` (a copy is also embedded in `slime-farm/play.html`): that is the author's mark, all rights reserved, not under MIT.
+What is not ours, and its own terms. Everything else is under the [PolyForm Noncommercial License 1.0.0](LICENSE) (noncommercial use only), except the opening animation in `night-toll/opening`, `slime/opening` and `slime-farm/opening` (a copy is also embedded in `slime-farm/play.html`): that is the author's mark, all rights reserved, not under those terms. The third-party items listed below keep their own licenses.
 
 | What | Where | Author | License |
 |---|---|---|---|

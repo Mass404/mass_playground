@@ -15,4 +15,4 @@
 
 走路动作来自 The 100STYLE Dataset（Ian Mason，CC BY 4.0，有截取和改动），其他素材见 [THIRD_PARTY.md](../THIRD_PARTY.md)。
 
-[`opening/`](opening) 里的小狗开场不在 MIT 授权内，拿去改请先换掉。
+[`opening/`](opening) 里的小狗开场不在本仓库的授权内，拿去改请先换掉。

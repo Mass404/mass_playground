@@ -76,6 +76,8 @@ python -m http.server 8000
 
 ## 许可证
 
-我写的代码和内容用 [MIT](LICENSE)。用到的别人的东西各有各的许可，列在 [THIRD_PARTY.md](THIRD_PARTY.md)。
+我写的代码和内容用 [PolyForm Noncommercial License 1.0.0](LICENSE)：只能用于非商业用途，不能商用（个人玩、学习、研究、非营利机构都可以）。
 
-`night-toll/opening`、`slime/opening` 和 `slime-farm/opening` 里的小狗开场（`slime-farm/play.html` 里也带着一份）是我的作者标志，不在 MIT 授权内，保留所有权利。
+用到的别人的东西各有各的许可，列在 [THIRD_PARTY.md](THIRD_PARTY.md)；那些部分仍按各自的许可，不受这份非商业限制。
+
+`night-toll/opening`、`slime/opening` 和 `slime-farm/opening` 里的小狗开场（`slime-farm/play.html` 里也带着一份）是我的作者标志，不在上述授权内，保留所有权利。

@@ -13,4 +13,4 @@
 - [`src/boot.js`](src/boot.js) 开机时把着色器一样一样编好，免得手机卡死
 - `data/lv01.bin`–`lv12.bin` 是十二层世界的模型，从 Godot 版导出来的
 
-[`opening/`](opening) 里的小狗开场不在 MIT 授权内，拿去改请先换掉。
+[`opening/`](opening) 里的小狗开场不在本仓库的授权内，拿去改请先换掉。
